@@ -89,8 +89,6 @@ websiteForm.addEventListener("submit", async (event) => {
     websiteUrl.value = "";
     loadWebsites();
 });
-
-// Manual check
 document.getElementById("checkButton").addEventListener("click", async () => {
     const button = document.getElementById("checkButton");
 
