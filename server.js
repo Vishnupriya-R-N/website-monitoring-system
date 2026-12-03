@@ -22,7 +22,7 @@ function saveWebsites(websites) {
     fs.writeFileSync(DATA_FILE, JSON.stringify(websites, null, 2));
 }
 
-// Email configuration
+// Email config
 const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
@@ -31,7 +31,7 @@ const transporter = nodemailer.createTransport({
     }
 });
 
-// Send alert email
+// Send alert mail
 async function sendAlert(website) {
     if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS ||
         !process.env.ALERT_EMAIL) {
@@ -52,8 +52,6 @@ async function sendAlert(website) {
         console.log("Email error:", error.message);
     }
 }
-
-// Check one website
 async function checkWebsite(website) {
     const previousStatus = website.status;
     const startTime = Date.now();
@@ -148,7 +146,7 @@ app.delete("/api/websites/:id", (req, res) => {
     res.json({ message: "Website deleted successfully." });
 });
 
-// Manually check all websites
+
 app.post("/api/check", async (req, res) => {
     await checkAllWebsites();
     res.json({ message: "Website checks completed." });
